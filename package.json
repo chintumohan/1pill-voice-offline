@@ -1,0 +1,23 @@
+{
+  "name": "1pill-voice-offline",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "setup:electron": "node scripts/ensure-electron.mjs",
+    "typecheck": "npm run typecheck -w @1pill/shared && npm run typecheck -w @1pill/api --if-present && npm run typecheck -w @1pill/web --if-present && npm run typecheck -w @1pill/desktop --if-present",
+    "build": "npm run build -w @1pill/shared && npm run build -w @1pill/api --if-present && npm run build -w @1pill/web --if-present && npm run build -w @1pill/desktop --if-present",
+    "test": "npm run test -w @1pill/shared && npm run test -w @1pill/api --if-present",
+    "start": "npm run build && npm run setup:electron && node scripts/start-desktop.mjs",
+    "start:prebuilt": "npm run setup:electron && node scripts/start-desktop.mjs",
+    "smoke": "npm run build && npm run setup:electron && node scripts/start-desktop.mjs --smoke-test",
+    "dist:win": "npm run build && node scripts/stage-desktop-resources.mjs && npm run build:win -w @1pill/desktop"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "typescript": "^5.7.3"
+  }
+}

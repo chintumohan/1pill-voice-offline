@@ -1,0 +1,37 @@
+appId: com.onepill.pharmacypos
+productName: PharmacyPOS
+copyright: Copyright © 2026 1Pill Offline POS
+directories:
+  output: ../../release
+  buildResources: build
+asar: true
+npmRebuild: false
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  - from: staged/api
+    to: api
+  - from: ../../apps/web/dist
+    to: web/dist
+  - from: ../../services/voice-worker
+    to: voice-worker
+    filter:
+      - '**/*'
+      - '!.venv/**'
+      - '!**/__pycache__/**'
+      - '!tests/**'
+      - '!.pytest_cache/**'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: PharmacyPOS.exe
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PharmacyPOS

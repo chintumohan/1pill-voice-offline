@@ -1,0 +1,9 @@
+{
+  "name": "@1pill/e2e",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "typescript": "^5.7.3"
+  }
+}
