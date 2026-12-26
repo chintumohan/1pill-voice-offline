@@ -38,7 +38,10 @@ jobs:
           .\services\voice-worker\.venv\Scripts\pip.exe install -r services/voice-worker/requirements.txt
           .\services\voice-worker\.venv\Scripts\python.exe -m pytest services/voice-worker/tests -v
 
-      - name: Typecheck
+      - name: - name: Build shared package
+    run: npm run build -w @1pill/shared
+  - name: Typecheck
+    run: npm run typecheck Typecheck
         run: npm run typecheck
 
       - name: Run unit & API tests
